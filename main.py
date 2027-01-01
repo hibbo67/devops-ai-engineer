@@ -12,3 +12,11 @@ def health():
 def redis_check():
     r = redis.Redis(host=os.getenv("REDIS_HOST", "localhost"), port=6379, socket_connect_timeout=2)
     return {"redis": r.ping()}
+
+@app.get("/config")
+def config():
+    return {
+        "app_name": os.getenv("APP_NAME", "unknown"),
+        "environment": os.getenv("ENVIRONMENT", "unknown"),
+        "secret_loaded": bool(os.getenv("API_KEY")),
+    }

@@ -18,3 +18,8 @@ spec:
           imagePullPolicy: Never
           ports:
             - containerPort: 8001
+          envFrom:
+            - configMapRef:
+                name: api-config
+            - secretRef:
+                name: api-secret
