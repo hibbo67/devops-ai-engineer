@@ -1,0 +1,4 @@
+replicaCount: 3
+image:
+  repository: devops-ai-engineer-api
+  tag: latest
